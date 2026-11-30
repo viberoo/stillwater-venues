@@ -1,0 +1,611 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <meta name="color-scheme" content="light dark" />
+    <link rel="icon" href="data:," />
+    <title>Meeting Room Options in Stillwater, OK</title>
+    <meta name="description" content="Every kind of meeting space in Stillwater, OK in one list — hourly rooms you can book online, hotels, free community rooms, OSU campus venues, and event spaces for bigger groups." />
+    <style>
+      :root {
+        --blue: #14549e;
+        --blue-deep: #0d3a6e;
+        --blue-soft: #e8f0fa;
+        --ink: #16212e;
+        --muted: #55636f;
+        --bg: #ffffff;
+        --surface: #f6f8fa;
+        --line: #dde3e9;
+        --price-bg: #eef4fb;
+        --price-ink: #0d3a6e;
+        --new-bg: #14549e;
+        --new-ink: #ffffff;
+      }
+      @media (prefers-color-scheme: dark) {
+        :root {
+          --blue: #6aa5dd;
+          --blue-deep: #9cc2ec;
+          --blue-soft: #16283d;
+          --ink: #e8edf2;
+          --muted: #9fb0bf;
+          --bg: #10161d;
+          --surface: #182028;
+          --line: #2b3947;
+          --price-bg: #16283d;
+          --price-ink: #9cc2ec;
+          --new-bg: #6aa5dd;
+          --new-ink: #0d1c2e;
+        }
+      }
+      * { box-sizing: border-box; }
+      html { scroll-behavior: smooth; }
+      @media (prefers-reduced-motion: reduce) {
+        html { scroll-behavior: auto; }
+      }
+      body {
+        margin: 0;
+        background: var(--bg);
+        color: var(--ink);
+        font-family: "Avenir Next", "Segoe UI", "Helvetica Neue", Helvetica, Arial, sans-serif;
+        line-height: 1.55;
+        -webkit-font-smoothing: antialiased;
+      }
+      a { color: var(--blue); }
+      a:focus-visible, button:focus-visible {
+        outline: 3px solid var(--blue);
+        outline-offset: 2px;
+        border-radius: 4px;
+      }
+
+      .wrap { max-width: 1080px; margin: 0 auto; padding: 0 20px; }
+
+      /* ---------- Hero ---------- */
+      .hero {
+        background: var(--blue-deep);
+        color: #fff;
+        padding: 44px 0 38px;
+      }
+      @media (prefers-color-scheme: dark) {
+        .hero { background: #0b2038; }
+      }
+      .hero h1 {
+        margin: 0 0 14px;
+        font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+        line-height: 1.15;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        max-width: 20em;
+      }
+      .hero p {
+        margin: 0;
+        max-width: 44em;
+        font-size: 1.05rem;
+        color: #d7e5f5;
+      }
+
+      /* ---------- Section nav ---------- */
+      .snav {
+        position: sticky;
+        top: 0;
+        z-index: 10;
+        background: var(--bg);
+        border-bottom: 1px solid var(--line);
+      }
+      .snav .wrap {
+        display: flex;
+        flex-wrap: wrap;
+        gap: 4px 6px;
+        padding-top: 10px;
+        padding-bottom: 10px;
+      }
+      .snav a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 36px;
+        padding: 6px 12px;
+        border-radius: 999px;
+        text-decoration: none;
+        font-size: 0.92rem;
+        font-weight: 600;
+        color: var(--ink);
+        background: var(--surface);
+        border: 1px solid var(--line);
+      }
+      .snav a:hover { background: var(--blue-soft); border-color: var(--blue); }
+
+      /* ---------- Sections ---------- */
+      section { padding: 40px 0 8px; scroll-margin-top: 70px; }
+      section h2 {
+        margin: 0 0 6px;
+        font-size: clamp(1.35rem, 3vw, 1.7rem);
+        font-weight: 700;
+        letter-spacing: -0.01em;
+      }
+      .subhead { margin: 0 0 22px; color: var(--muted); max-width: 46em; }
+
+      .cards {
+        display: grid;
+        grid-template-columns: repeat(auto-fill, minmax(min(320px, 100%), 1fr));
+        gap: 16px;
+      }
+      .card {
+        background: var(--surface);
+        border: 1px solid var(--line);
+        border-radius: 10px;
+        padding: 20px;
+        display: flex;
+        flex-direction: column;
+        gap: 8px;
+      }
+      .card .photo { margin: -20px -20px 6px; }
+      .card .photo img {
+        display: block;
+        width: 100%;
+        aspect-ratio: 16 / 9;
+        object-fit: cover;
+        border-radius: 10px 10px 0 0;
+      }
+      .card .credit { margin: -2px 0 0; color: var(--muted); font-size: 0.78rem; }
+      .card .credit a { color: inherit; }
+      .card h3 { margin: 0; font-size: 1.12rem; line-height: 1.3; }
+      .card .addr { margin: 0; color: var(--muted); font-size: 0.95rem; }
+      .card .addr a { color: inherit; text-decoration: none; }
+      .card .addr a:hover { text-decoration: underline; }
+      .card .desc { margin: 0; font-size: 0.98rem; }
+      .card .cta { margin-top: auto; padding-top: 8px; }
+      .card .cta a {
+        display: inline-flex;
+        align-items: center;
+        min-height: 40px;
+        padding: 8px 16px;
+        border-radius: 8px;
+        background: var(--blue);
+        color: #fff;
+        text-decoration: none;
+        font-weight: 600;
+        font-size: 0.95rem;
+      }
+      .card .cta a:hover { background: var(--blue-deep); }
+      @media (prefers-color-scheme: dark) {
+        .card .cta a { color: #0d1c2e; }
+        .card .cta a:hover { color: #0d1c2e; background: var(--blue-deep); }
+      }
+      .card .cta a.ghost {
+        background: transparent;
+        color: var(--blue);
+        border: 1.5px solid var(--blue);
+      }
+      .card .cta a.ghost:hover { background: var(--blue-soft); }
+
+      .price {
+        display: inline-block;
+        background: var(--price-bg);
+        color: var(--price-ink);
+        font-weight: 700;
+        font-size: 0.95rem;
+        padding: 4px 10px;
+        border-radius: 6px;
+      }
+      .prices { display: flex; flex-wrap: wrap; gap: 6px; margin: 2px 0 0; padding: 0; list-style: none; }
+
+      .badge-new {
+        display: inline-block;
+        background: var(--new-bg);
+        color: var(--new-ink);
+        font-size: 0.72rem;
+        font-weight: 700;
+        letter-spacing: 0.06em;
+        text-transform: uppercase;
+        padding: 3px 8px;
+        border-radius: 999px;
+        vertical-align: 3px;
+        margin-left: 8px;
+      }
+      .empty-note {
+        border: 1.5px dashed var(--line);
+        border-radius: 10px;
+        padding: 22px;
+        color: var(--muted);
+        font-size: 0.98rem;
+        max-width: 46em;
+      }
+      .empty-note p { margin: 0; }
+      .empty-note .soon { margin-top: 6px; font-style: italic; font-size: 0.92rem; }
+
+      /* ---------- How to pick ---------- */
+      .tips { margin: 0; padding: 0; list-style: none; max-width: 52em; }
+      .tips li {
+        padding: 14px 0;
+        border-bottom: 1px solid var(--line);
+      }
+      .tips li:last-child { border-bottom: none; }
+      .tips strong { display: block; margin-bottom: 2px; }
+      .closing {
+        margin: 26px 0 0;
+        color: var(--muted);
+        font-size: 0.95rem;
+        max-width: 52em;
+      }
+
+      footer {
+        margin-top: 56px;
+        border-top: 1px solid var(--line);
+        background: var(--surface);
+        padding: 26px 0 34px;
+        color: var(--muted);
+        font-size: 0.95rem;
+      }
+      footer p { margin: 0; }
+      footer a { color: var(--blue); }
+    </style>
+  </head>
+  <body>
+
+    <header class="hero">
+      <div class="wrap">
+        <h1>Meeting Room Options in Stillwater, OK</h1>
+        <p>From an hourly coworking room to a full conference venue — every kind of meeting space in town, in one list. Stillwater has meeting space for a two-person call, a team workshop, or a conference of hundreds. Prices and details change, so confirm with the venue before you plan around them.</p>
+      </div>
+    </header>
+
+    <nav class="snav" aria-label="Sections">
+      <div class="wrap">
+        <a href="#book-instantly">Book instantly</a>
+        <a href="#restaurants">Restaurants</a>
+        <a href="#hotels">Hotels</a>
+        <a href="#community">Free &amp; low-cost</a>
+        <a href="#osu">OSU campus</a>
+        <a href="#event-venues">Event venues</a>
+        <a href="#how-to-pick">How to pick</a>
+      </div>
+    </nav>
+
+    <main class="wrap">
+
+      <!-- 1. Book instantly by the hour -->
+      <section id="book-instantly">
+        <h2>Book instantly by the hour</h2>
+        <p class="subhead">The only rooms on this list you can book and pay for online, any time.</p>
+        <div class="cards">
+
+          <article class="card">
+            <h3>WorkIT Coworking Center — Downstairs Meeting Room</h3>
+            <p class="addr">901 S Main St, Stillwater, OK 74074 · <a href="tel:+14056223882">(405) 622-3882</a></p>
+            <p class="desc">Small meeting room with a large smart TV (Chromecast + HDMI), whiteboard, seating for up to 6.</p>
+            <ul class="prices"><li><span class="price">$15 per hour</span></li></ul>
+            <p class="desc">30 minutes to a full day, in 7 lengths.</p>
+            <p class="cta"><a href="https://tidycal.com/workitmeetingroom" target="_blank" rel="noopener">Book the Downstairs Room</a></p>
+          </article>
+
+          <article class="card">
+            <h3>WorkIT Coworking Center — Upstairs Conference Room</h3>
+            <p class="addr">901 S Main St, Stillwater, OK 74074 · <a href="tel:+14056223882">(405) 622-3882</a></p>
+            <p class="desc">Larger conference room for team meetings, workshops, and presentations.</p>
+            <ul class="prices"><li><span class="price">$20 per hour</span></li></ul>
+            <p class="desc">30 minutes to a full day, in 7 lengths.</p>
+            <p class="cta"><a href="https://tidycal.com/workitconferenceroom" target="_blank" rel="noopener">Book the Conference Room</a></p>
+          </article>
+
+          <article class="card">
+            <h3>WorkIT Coworking Center — Photo Studio</h3>
+            <p class="addr">901 S Main St, Stillwater, OK 74074 (second floor)</p>
+            <p class="desc">Photo/video studio for shoots, recordings, and content days. Members book free on the members-only page.</p>
+            <ul class="prices"><li><span class="price">$30 per hour</span></li></ul>
+            <p class="cta"><a href="https://tidycal.com/workit" target="_blank" rel="noopener">Book the Photo Studio</a></p>
+          </article>
+
+          <article class="card">
+            <h3>WorkIT Coworking Center — Event Space</h3>
+            <p class="addr">901 S Main St, Stillwater, OK 74074</p>
+            <p class="desc">Open event space for larger gatherings; reserved for coworking during the day, so available by request and management approval.</p>
+            <ul class="prices"><li><span class="price">By request</span></li></ul>
+            <p class="cta"><a href="https://lc.coworkit.net/widget/form/2Z3beqDPyj8qsLYrjwec" target="_blank" rel="noopener">Request the Event Space</a></p>
+          </article>
+
+          <article class="card">
+            <h3>The Study at Momentum on Main</h3>
+            <p class="addr">920 S Main St, Stillwater, OK 74074</p>
+            <p class="desc">Private conference room with patio access, open 8:00 AM to midnight daily. Tenant bookings are free.</p>
+            <ul class="prices">
+              <li><span class="price">$45/hr weekdays (Mon–Thu)</span></li>
+              <li><span class="price">$50/hr weekends (Fri–Sun)</span></li>
+              <li><span class="price">$100/hr game-day weekends</span></li>
+            </ul>
+            <p class="cta"><a href="https://momentumonmain.org/#study" target="_blank" rel="noopener">Book The Study</a></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 2. Restaurants -->
+      <section id="restaurants">
+        <h2>Restaurants with meeting &amp; private dining space</h2>
+        <p class="subhead">Local restaurants with private rooms for group dinners, celebrations, and business meals.</p>
+        <div class="cards">
+
+          <article class="card">
+            <h3>Mexico Joe's</h3>
+            <p class="addr">311 E Hall of Fame Ave, Stillwater, OK 74075 · <a href="tel:+14053721169">(405) 372-1169</a></p>
+            <p class="desc">Tex-Mex cantina with a private "Hole in the Wall" room for meetings and parties. Full-service events (setup, service, and clean-up) or drop-off catering; room capacity isn't published, so call for details.</p>
+            <p class="cta"><a class="ghost" href="https://mexicojoes.com/catering" target="_blank" rel="noopener">Mexico Joe's catering</a></p>
+          </article>
+
+          <article class="card">
+            <h3>Freddie Paul's Steakhouse</h3>
+            <p class="addr">1707 E 6th Ave, Stillwater, OK 74074 · <a href="tel:+14053778777">(405) 377-8777</a></p>
+            <p class="desc">Steakhouse with a private dining room seating up to 70 (per TravelOK). The restaurant doesn't advertise the room online, so call ahead to book.</p>
+            <p class="cta"><a class="ghost" href="https://freddiepauls.com" target="_blank" rel="noopener">Freddie Paul's</a></p>
+          </article>
+
+          <article class="card">
+            <h3>Tokyo Pot</h3>
+            <p class="addr">108 W 10th Ave, Stillwater, OK 74074 · <a href="tel:+14053728898">(405) 372-8898</a></p>
+            <p class="desc">Private Osaka room for up to 20 guests — private dining and parties, with karaoke available; the room is rented by the hour as an event booking.</p>
+            <p class="cta"><a class="ghost" href="https://tokyopot.com" target="_blank" rel="noopener">Tokyo Pot</a></p>
+          </article>
+
+          <article class="card">
+            <h3>Hideaway Pizza (The Hideaway)</h3>
+            <p class="addr">230 S Knoblock St, Stillwater, OK 74074</p>
+            <p class="desc">Stillwater's pizzeria since 1957, with a private banquet room. Call for booking details.</p>
+          </article>
+
+          <article class="card">
+            <h3>Social 174 Stilly</h3>
+            <p class="addr">607 S Main St, Stillwater, OK 74074 · <a href="tel:+15803277525">(580) 327-7525</a></p>
+            <p class="desc">Charcuterie shop whose "Stillwater Living Room" can be reserved for meetings, parties, and gatherings, up to 65 guests. Eventective lists $100–$600 for 50 guests.</p>
+            <p class="cta"><a class="ghost" href="http://www.social174stilly.com/" target="_blank" rel="noopener">Social 174 Stilly</a></p>
+          </article>
+
+        </div>
+        <div class="empty-note" style="margin-top: 16px;">
+          <p>Own a restaurant with a private room or meeting space? <a href="https://link.salessummitpro.com/widget/form/TpjpZvUF79o3HHSqtSlT" target="_blank" rel="noopener">List your venue</a> and we'll add it here.</p>
+        </div>
+      </section>
+
+      <!-- 3. Hotels -->
+      <section id="hotels">
+        <h2>Hotels with meeting space</h2>
+        <p class="subhead">Handy when your attendees also need a place to stay. Contact the hotel for rates and availability.</p>
+        <div class="cards">
+
+          <article class="card">
+            <h3>Best Western Plus Cimarron Hotel &amp; Suites</h3>
+            <p class="addr">315 N Husband St, Stillwater, OK 74075</p>
+            <p class="desc">Four meeting rooms and 4,245 sq ft of total event space, maximum 80 guests, steps from OSU and downtown. Rental prices not posted.</p>
+          </article>
+
+          <article class="card">
+            <h3>Hampton Inn &amp; Suites Stillwater</h3>
+            <p class="addr">717 E Hall of Fame Ave, Stillwater, OK 74075</p>
+            <p class="desc">Two meeting rooms, 975 sq ft of total event space — a traditional meeting room plus an executive boardroom.</p>
+          </article>
+
+          <article class="card">
+            <h3>Hampton Inn &amp; Suites Stillwater West</h3>
+            <p class="addr">615 S Country Club Rd, Stillwater, OK 74074</p>
+            <p class="desc">About 800 sq. ft. of meeting space, for up to around 60 people.</p>
+          </article>
+
+          <article class="card">
+            <h3>Holiday Inn Stillwater — University West</h3>
+            <p class="addr">715 S Country Club Rd, Stillwater, OK</p>
+            <p class="desc">Hall of Fame Ballroom about 1,600 sq ft for up to 120 guests, plus the Kemmons Board Room for 35, with free parking and an airport shuttle.</p>
+          </article>
+
+          <article class="card">
+            <h3>The Atherton Hotel at OSU</h3>
+            <p class="addr">Student Union, Oklahoma State University, Stillwater, OK</p>
+            <p class="desc">Meeting rooms, conference space, and a business center on campus.</p>
+          </article>
+
+          <article class="card">
+            <h3>La Quinta Inn &amp; Suites — University Area</h3>
+            <p class="addr">5285 W 6th Ave, Stillwater, OK 74074</p>
+            <p class="desc">Two meeting rooms, 2,034 sq ft of event space, up to 98 guests, including a board room and a larger banquet room.</p>
+          </article>
+
+          <article class="card">
+            <h3>Residence Inn by Marriott Stillwater</h3>
+            <p class="addr">800 S Murphy St, Stillwater, OK</p>
+            <p class="desc">Marriott lists meeting space among the property's amenities. Contact the hotel for room-rental pricing.</p>
+          </article>
+
+          <article class="card">
+            <h3>The Bookend Hotel<span class="badge-new">New</span></h3>
+            <p class="addr">206 W 6th Ave, Stillwater, OK 74074 · <a href="tel:+14055331938">(405) 533-1938</a></p>
+            <p class="desc">15-room boutique hotel downtown in the historic former Stillwater Public Library building, opened fall 2026, with meeting rooms and a rentable event space plus a basement bar (The Bar at The Bookend Hotel).</p>
+            <ul class="prices"><li><span class="price">Contact for event pricing</span></li></ul>
+            <p class="cta"><a class="ghost" href="https://www.thebookendhotel.com" target="_blank" rel="noopener">The Bookend Hotel</a></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 4. Free and low-cost community rooms -->
+      <section id="community">
+        <h2>Free and low-cost community rooms</h2>
+        <p class="subhead">Good for nonprofits, clubs, study groups, and community meetings.</p>
+        <div class="cards">
+
+          <article class="card">
+            <p class="photo"><img src="assets/library.jpg" alt="Reading area inside the Stillwater Public Library, with armchairs, book stacks, and patrons reading by tall windows" loading="lazy" /></p>
+            <h3>Stillwater Public Library</h3>
+            <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Inside-stillwater-public-library.jpg" target="_blank" rel="noopener">Fletcherspears</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
+            <p class="addr">1107 S Duck St, Stillwater, OK 74074</p>
+            <p class="desc">Three small conference rooms, a large conference room, an auditorium, and an open reception area, with free parking, wireless internet, and projectors and screens. Room 138 (up to 12 people) and the Study Room (up to 5) are free for qualifying nonprofits and individuals; paid rooms run $30–$67.50 per hour depending on room and residency; reservations need coordinator approval.</p>
+            <p class="cta"><a class="ghost" href="https://stillwaterok.gov/522/Meeting-Rooms" target="_blank" rel="noopener">Library meeting rooms</a></p>
+          </article>
+
+          <article class="card">
+            <h3>Stillwater Chamber of Commerce</h3>
+            <p class="addr">409 S Main St, Stillwater, OK 74074 · <a href="tel:+14053725573">(405) 372-5573</a></p>
+            <p class="desc">Included as a contact lead: the Chamber's public pages don't list a meeting room, so ask whether a room is currently available and how to reserve it.</p>
+          </article>
+
+          <article class="card">
+            <h3>Stillwater Community Center</h3>
+            <p class="addr">315 W 8th Ave, Stillwater, OK 74074 · <a href="tel:+14055338433">(405) 533-8433</a></p>
+            <p class="desc">City-owned center with 14 versatile rooms, two general assembly areas, banquet facilities, and breakout rooms, plus the 710-seat Winfrey D. Houston Theater. Available for public rental for events of nearly any size.</p>
+            <p class="cta"><a class="ghost" href="https://stillwaterok.gov/207/Community-Center" target="_blank" rel="noopener">Community Center rentals</a></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 5. OSU campus venues -->
+      <section id="osu">
+        <h2>OSU campus venues</h2>
+        <p class="subhead">For conferences, banquets, and large gatherings near the heart of campus.</p>
+        <div class="cards">
+
+          <article class="card">
+            <h3>ConocoPhillips OSU Alumni Center</h3>
+            <p class="addr">201 ConocoPhillips, Stillwater, OK · <a href="tel:+14057445368">(405) 744-5368</a></p>
+            <p class="desc">52,000-square-foot facility on the historic campus quad. Nearly the entire first floor is public space rentable to anyone, regardless of OSU affiliation — suited to upscale meetings, dining events, and conferences of any size. Example rate: Barnes/Halligan Suite $650 half-day / $800 full-day; setup capacities for that suite: 80 banquet, 24 classroom, 96 theater.</p>
+            <p class="cta"><a class="ghost" href="http://osualumnicenter.org/" target="_blank" rel="noopener">Alumni Center</a></p>
+          </article>
+
+          <article class="card">
+            <h3>Wes Watkins Center</h3>
+            <p class="addr">N Washington St &amp; W Hall of Fame Ave, Stillwater, OK · <a href="tel:+14057449359">(405) 744-9359</a></p>
+            <p class="desc">OSU conference center with meeting rooms and event facilities, close to campus and athletic venues. External-organization rates: Executive Seminar Room $200 half-day / $305 full-day; Auditorium $300 half-day / $475 full-day, up to 285 guests.</p>
+            <p class="cta"><a class="ghost" href="http://wwc.okstate.edu/" target="_blank" rel="noopener">Wes Watkins Center</a></p>
+          </article>
+
+          <article class="card">
+            <p class="photo"><img src="assets/student-union.jpg" alt="The Oklahoma State University Student Union, a large red-brick building with a central cupola, seen across the lawn" loading="lazy" /></p>
+            <h3>OSU Student Union — Meeting / Conference Services</h3>
+            <p class="addr">Oklahoma State University campus, Stillwater, OK</p>
+            <p class="desc">Meeting and conference rooms inside the Student Union, in the middle of campus and next to the Atherton Hotel. External-group examples: Oklahoma Room $305 half-day / $510 full-day; Ballroom $960 half-day / $1,660 full-day. Contact the Union directly for availability and rates.</p>
+          </article>
+
+          <article class="card">
+            <p class="photo"><img src="assets/meridian.jpg" alt="The Meridian Technology Center main building and entrance patio under a partly cloudy sky" loading="lazy" /></p>
+            <h3>Meridian Technology Center</h3>
+            <p class="credit">Photo: <a href="https://commons.wikimedia.org/wiki/File:Meridian_Technology_Center.jpg" target="_blank" rel="noopener">Cara.adney</a>, <a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener">CC BY-SA 3.0</a>, via Wikimedia Commons</p>
+            <p class="addr">1312 S Sangre Rd, Stillwater, OK 74074 · <a href="tel:+14053773333">(405) 377-3333</a></p>
+            <p class="desc">Classrooms, training rooms, and conference and event space for seminars, retreats, job fairs, and business meetings. The Center for Business Development (a startup incubator) is on the same campus.</p>
+            <p class="cta"><a class="ghost" href="https://www.meridiantech.edu/about-meridian/conferences-and-events" target="_blank" rel="noopener">Meridian conferences &amp; events</a></p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 6. Event venues for bigger groups -->
+      <section id="event-venues">
+        <h2>Event venues for bigger groups</h2>
+        <p class="subhead">When a meeting room is too small and you want a full event space.</p>
+        <div class="cards">
+
+          <article class="card">
+            <h3>The Happy Place</h3>
+            <p class="addr">119 E 9th Ave, Stillwater, OK</p>
+            <p class="desc">Modern downtown event venue, about 1,500 sq. ft., with a catering kitchen, butler's pantry, Wi-Fi, and wheelchair access. Suited to small weddings, showers, and business meetings.</p>
+            <ul class="prices">
+              <li><span class="price">$125/hour for the first two hours</span></li>
+              <li><span class="price">$100/hour for the next two</span></li>
+              <li><span class="price">Then $75/hour</span></li>
+              <li><span class="price">Plus $45 cleaning fee</span></li>
+              <li><span class="price">$920 full day (9 AM–10 PM)</span></li>
+            </ul>
+            <p class="cta"><a class="ghost" href="https://www.sparrow-homes.com/" target="_blank" rel="noopener">The Happy Place</a></p>
+          </article>
+
+          <article class="card">
+            <h3>The Venue on Hall of Fame</h3>
+            <p class="addr">321 W Hall of Fame Ave, Stillwater, OK · <a href="tel:+19186338301">(918) 633-8301</a></p>
+            <p class="desc">Event venue for game-day, corporate, and personal events. 1,200 sq ft of indoor space plus 400 sq ft outdoors, capacity 50–75 guests.</p>
+            <p class="cta"><a class="ghost" href="http://thevenueonhalloffame.com/" target="_blank" rel="noopener">The Venue on Hall of Fame</a></p>
+          </article>
+
+          <article class="card">
+            <h3>The Twelves Agritourism &amp; Event Center<span class="badge-new">New</span></h3>
+            <p class="addr">121 W 68th St, Stillwater, OK 74074 · <a href="tel:+15806789620">(580) 678-9620</a></p>
+            <p class="desc">Working farm and event destination just outside Stillwater. Tables and chairs included, in-house bar service; good for weddings, corporate retreats, conferences, and parties.</p>
+            <ul class="prices">
+              <li><span class="price">Dance Hall $2,000/day</span></li>
+              <li><span class="price">Dutch Barn $1,000/day</span></li>
+              <li><span class="price">Full venue $2,500/day</span></li>
+              <li><span class="price">Private parties from $500 by quote</span></li>
+            </ul>
+            <p class="cta"><a class="ghost" href="https://bookthetwelves.com" target="_blank" rel="noopener">The Twelves</a></p>
+          </article>
+
+          <article class="card">
+            <h3>StillyArts LLC</h3>
+            <p class="addr">1207 S Main St, Stillwater, OK</p>
+            <p class="desc">4,000 sq ft venue with capacity for up to 200 guests. Eventective lists party packages at $199–$299; confirm current rates with the venue.</p>
+          </article>
+
+          <article class="card">
+            <h3>Payne County Expo Center</h3>
+            <p class="addr">4518 Expo Cir E, Stillwater, OK</p>
+            <p class="desc">85,000 sq ft of meeting space across Expo Hall, Heritage Hall, the Community Building, and McVey Arena, with a commercial kitchen.</p>
+          </article>
+
+          <article class="card">
+            <h3>White Barn Estates</h3>
+            <p class="addr">2020 E Lakeview Rd, Stillwater, OK</p>
+            <p class="desc">Six venues, including a large indoor pavilion (per Visit Stillwater).</p>
+          </article>
+
+          <article class="card">
+            <h3>The Range Wedding + Event Venue</h3>
+            <p class="addr">1819 N Range Road, Stillwater, OK</p>
+            <p class="desc">Wedding-first venue also available for other events; capacity for approximately 300 guests for dinner and dancing; rentals run 9 AM to midnight; pricing by inquiry.</p>
+          </article>
+
+          <article class="card">
+            <h3>The Bradshaw Centre</h3>
+            <p class="addr">324 S Husband St, Stillwater, OK</p>
+            <p class="desc">Two conference rooms that outside parties can rent by the hour or all day. Capacity and prices aren't published — call for availability.</p>
+          </article>
+
+          <article class="card">
+            <h3>Tumbleweed Dance Hall &amp; Concert Arena</h3>
+            <p class="addr">Stillwater, OK</p>
+            <p class="desc">Large dance hall and concert arena. See the Visit Stillwater listing for current venue details.</p>
+          </article>
+
+          <article class="card">
+            <h3>Backstage Stillwater</h3>
+            <p class="addr">110 E 7th Ave, Stillwater, OK</p>
+            <p class="desc">Business meetings, receptions, and private dining; groups of up to 100 depending on the event format. Pricing isn't posted — call and ask for Marsha Forbes.</p>
+          </article>
+
+          <article class="card">
+            <h3>Sparrow Beginnings</h3>
+            <p class="addr">5317 S Hartford St, Stillwater, OK</p>
+            <p class="desc">Wedding venue on a 30-acre property with climate-controlled indoor space, tables and chairs, and outdoor ceremony areas. Rentals run 9 AM to midnight; ask about corporate or large-meeting rentals.</p>
+          </article>
+
+        </div>
+      </section>
+
+      <!-- 7. How to pick -->
+      <section id="how-to-pick">
+        <h2>How to pick</h2>
+        <ul class="tips">
+          <li><strong>2–6 people, need it this week</strong> A WorkIT room or a library room — hourly, no contract.</li>
+          <li><strong>Free for a nonprofit or club</strong> The library's Room 138 or Study Room, if you qualify.</li>
+          <li><strong>20–100+ people or a full-day conference</strong> The Alumni Center, Wes Watkins Center, Meridian, or the Community Center.</li>
+          <li><strong>Attendees from out of town</strong> A hotel with meeting space keeps rooms and meetings in one place.</li>
+          <li><strong>Evening or weekend event with food</strong> A private dining room at a local restaurant — like Mexico Joe's, Freddie Paul's, Tokyo Pot, or Social 174 Stilly — an event venue like The Happy Place, or the Community Center's banquet rooms.</li>
+        </ul>
+        <p class="closing">Details, prices, and availability change — confirm with each venue before making plans. This list covers Stillwater, OK venues that publicly offer meeting or event space; it is not exhaustive.</p>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="wrap">
+        <p>This website is brought to you by <a href="https://www.coworkit.net" target="_blank" rel="noopener">WorkIT Coworking Center</a> and <a href="https://jrpmts.com" target="_blank" rel="noopener">JRP MTS</a>, a digital marketing agency.</p>
+        <p style="margin-top: 8px;">Own a Stillwater meeting or event space? <a href="https://link.salessummitpro.com/widget/form/TpjpZvUF79o3HHSqtSlT" target="_blank" rel="noopener">List your venue</a></p>
+        <p style="margin-top: 8px;">WorkIT Coworking Center · 901 S Main St, Stillwater, OK 74074 · <a href="tel:+14056223882">(405) 622-3882</a></p>
+      </div>
+    </footer>
+
+  </body>
+</html>
